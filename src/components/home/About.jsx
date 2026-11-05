@@ -92,17 +92,6 @@ const About = () => {
 
               <div className="flex flex-wrap gap-3 mt-6">
                 <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="btn-primary text-sm"
-                >
-                  <i className="fas fa-envelope text-xs" />
-                  Get In Touch
-                </a>
-                <a
                   href="https://docs.google.com/document/d/10jziF7Qbd_P1SlF8JJDSCX3u6hbQyzb70Kfwi7mhu7o/edit?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -114,23 +103,6 @@ const About = () => {
               </div>
             </div>
 
-            {/* Location & Contact quick info */}
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { icon: "fa-map-marker-alt", label: "Location", value: "Lahore, Pakistan" },
-                { icon: "fa-envelope", label: "Email", value: "muhammaduzairse@gmail.com" },
-                { icon: "fa-phone", label: "Phone", value: "+92 305 563-6382" },
-                { icon: "fa-briefcase", label: "Status", value: "Open to Work" },
-              ].map((item) => (
-                <div key={item.label} className="card-glass p-4 flex items-center gap-3">
-                  <i className={`fas ${item.icon} text-blue-400 text-sm w-4`} />
-                  <div>
-                    <p className="text-xs text-slate-500">{item.label}</p>
-                    <p className="text-sm text-slate-200 font-medium truncate">{item.value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right: Highlights & Achievements */}

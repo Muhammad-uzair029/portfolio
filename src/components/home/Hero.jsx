@@ -89,8 +89,6 @@ const Hero = () => {
           Architecting intelligent systems with{" "}
           <span className="text-blue-400 font-semibold">AI & LLM technologies</span>,
           leading engineering teams, and building scalable full-stack solutions.
-          Based in{" "}
-          <span className="text-violet-400">Lahore, Pakistan</span>.
         </p>
 
         {/* CTA Buttons */}
@@ -105,17 +103,6 @@ const Hero = () => {
             View Resume
           </a>
           <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="btn-secondary text-sm sm:text-base !px-8 !py-3.5"
-          >
-            <i className="fas fa-envelope"></i>
-            Contact Me
-          </a>
-          <a
             href="https://github.com/Muhammad-uzair029"
             target="_blank"
             rel="noopener noreferrer"
@@ -123,15 +110,6 @@ const Hero = () => {
           >
             <i className="fab fa-github"></i>
             GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/muhammad-uzair-b20452168/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary text-sm sm:text-base !px-8 !py-3.5"
-          >
-            <i className="fab fa-linkedin"></i>
-            LinkedIn
           </a>
         </div>
 

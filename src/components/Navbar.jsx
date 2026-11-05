@@ -7,7 +7,6 @@ const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#certifications" },
   { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
@@ -18,7 +17,7 @@ const Navbar = () => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 50);
-      const sections = ["home", "about", "skills", "experience", "projects", "certifications", "blog", "contact"];
+      const sections = ["home", "about", "skills", "experience", "projects", "certifications", "blog"];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && window.scrollY >= el.offsetTop - 120) {

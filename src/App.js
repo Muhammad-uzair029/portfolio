@@ -7,7 +7,6 @@ import Experience from "./components/home/Experience";
 import Projects from "./components/home/Project";
 import Certifications from "./components/home/Certifications";
 import Blog from "./components/home/Blog";
-import GetInTouch from "./components/home/GetInTouch";
 import Footer from "./components/Footer";
 
 const App = () => {
@@ -22,7 +21,6 @@ const App = () => {
         <Projects />
         <Certifications />
         <Blog />
-        <GetInTouch />
       </main>
       <Footer />
     </div>

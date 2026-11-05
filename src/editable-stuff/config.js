@@ -14,11 +14,7 @@ const mainBody = {
     {
       image: "fa-github",
       url: "https://github.com/Muhammad-uzair029",
-    },
-    {
-      image: "fa-linkedin",
-      url: "https://www.linkedin.com/in/muhammad-uzair-b20452168/",
-    },
+    }
   ],
 };
 
@@ -120,15 +116,6 @@ const skills = {
       skills: ["Stripe", "Shopify APIs", "International Shipping SDKs", "SMS/Email Services"]
     }
   ]
-};
-
-// GET IN TOUCH SECTION
-const getInTouch = {
-  show: true,
-  heading: "Get In Touch",
-  message:
-    "I'm currently exploring senior engineering opportunities with international technology companies. If you're interested in collaborating or if you have any questions about my expertise in full-stack development, cloud architecture, and team leadership, feel free to reach out to me.",
-  email: "muhammaduzairse@gmail.com", // Updated with current email
 };
 
 // EXPERIENCES SECTION
@@ -240,7 +227,6 @@ export {
   repos,
   skills,
   leadership,
-  getInTouch,
   experiences,
   projects,
 };

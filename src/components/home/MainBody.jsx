@@ -28,15 +28,6 @@ const MainBody = React.forwardRef(
           >
             <i className="fab fa-github"></i>
           </a>
-          <a
-            href="https://www.linkedin.com/in/muhammad-uzair-b20452168/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="header-social-icon"
-            aria-label="LinkedIn Profile"
-          >
-            <i className="fab fa-linkedin"></i>
-          </a>
         </div>
         
         <Container className="text-center">

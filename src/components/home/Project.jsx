@@ -2,6 +2,23 @@ import React, { useState, useEffect, useRef } from "react";
 
 const projectData = [
   {
+    name: "PDFEditor App",
+    company: "Cloud PDF Editing & Conversion SaaS",
+    role: "Senior Software Engineer",
+    category: "Full Stack",
+    description:
+      "Built the product from first design to production as the only engineer. Created a browser-based PDF editor for editing text, annotating, signing, filling forms and managing pages on desktop and mobile, backed by scalable, secure AWS infrastructure.",
+    achievements: [
+      "Automated deployments with separate staging and production environments",
+      "Sign-up, subscription and checkout flows that convert free users into paying customers",
+      "Google Ads conversion tracking and analytics, restoring lost ad attribution and giving marketing a clearer view of ROI",
+      "Fixed production bugs, regressions and browser-specific issues to keep the platform stable",
+    ],
+    tech: ["AWS", "CI/CD", "Google Ads", "Analytics"],
+    color: "#f97316",
+    icon: "fa-file-pdf",
+  },
+  {
     name: "GovWorx Public Safety Training Platform",
     company: "SoftAims",
     role: "Java Full Stack Engineer",
@@ -197,15 +214,17 @@ const Projects = () => {
                 >
                   <i className={`fas ${project.icon} text-lg`} style={{ color: project.color }} />
                 </div>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg transition-colors hover:bg-white/10 text-slate-400 hover:text-white"
-                  aria-label={`Visit ${project.name}`}
-                >
-                  <i className="fas fa-external-link-alt text-sm" />
-                </a>
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg transition-colors hover:bg-white/10 text-slate-400 hover:text-white"
+                    aria-label={`Visit ${project.name}`}
+                  >
+                    <i className="fas fa-external-link-alt text-sm" />
+                  </a>
+                )}
               </div>
 
               {/* Card body */}
@@ -259,24 +278,26 @@ const Projects = () => {
               </div>
 
               {/* Visit link */}
-              <div className="px-6 pb-5">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-medium transition-all duration-200 border"
-                  style={{
-                    borderColor: `${project.color}40`,
-                    color: project.color,
-                    background: `${project.color}10`,
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = `${project.color}20`; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = `${project.color}10`; }}
-                >
-                  Visit Project
-                  <i className="fas fa-arrow-right text-xs" />
-                </a>
-              </div>
+              {project.link && (
+                <div className="px-6 pb-5">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-medium transition-all duration-200 border"
+                    style={{
+                      borderColor: `${project.color}40`,
+                      color: project.color,
+                      background: `${project.color}10`,
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.background = `${project.color}20`; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.background = `${project.color}10`; }}
+                  >
+                    Visit Project
+                    <i className="fas fa-arrow-right text-xs" />
+                  </a>
+                </div>
+              )}
             </div>
           ))}
         </div>
