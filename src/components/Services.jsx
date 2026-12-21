@@ -3,6 +3,7 @@ import { FiArrowRight } from "react-icons/fi";
 import { Section } from "./ui";
 import { services } from "../data/services";
 import { emails } from "../data/profile";
+import { homeHref, studyHref } from "../lib/routes";
 
 const Services = () => (
   <Section
@@ -20,7 +21,7 @@ const Services = () => (
             {service.examples.map((example, i) => (
               <React.Fragment key={example.label}>
                 {i > 0 && ", "}
-                <a href={example.href} className="link">
+                <a href={example.study ? studyHref(example.study) : homeHref(example.section)} className="link">
                   {example.label}
                 </a>
               </React.Fragment>
@@ -37,7 +38,7 @@ const Services = () => (
           Share what you're building and where it's stuck. The email opens with a short template.
         </p>
       </div>
-      <a href={emails.project} className="btn shrink-0 bg-white text-ink hover:bg-accent-soft">
+      <a href={emails.project} data-track="contact-project" className="btn shrink-0 bg-white text-ink hover:bg-accent-soft">
         Discuss an AI project
         <FiArrowRight aria-hidden="true" />
       </a>

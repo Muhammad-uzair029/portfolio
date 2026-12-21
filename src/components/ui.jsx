@@ -10,14 +10,14 @@ export const Section = ({ id, title, intro, children, className = "", tone = "ca
       id={id}
       ref={ref}
       aria-labelledby={`${id}-title`}
-      className={`py-16 sm:py-20 ${tone === "surface" ? "border-y border-line bg-surface" : ""} ${className}`}
+      className={`py-14 sm:py-16 ${tone === "surface" ? "border-y border-line bg-surface" : ""} ${className}`}
     >
       <div className="container-page">
-        <header className="reveal mb-10 max-w-prose">
-          <h2 id={`${id}-title`} className="text-2xl font-semibold sm:text-3xl">
+        <header className="reveal mb-8 max-w-prose">
+          <h2 id={`${id}-title`} className="text-3xl font-semibold sm:text-4xl">
             {title}
           </h2>
-          {intro && <p className="mt-3 text-base leading-relaxed sm:text-lg">{intro}</p>}
+          {intro && <p className="mt-3 text-lg leading-relaxed">{intro}</p>}
         </header>
         {children}
       </div>
@@ -48,14 +48,15 @@ export const Disclosure = ({ label, openLabel, children, id, defaultOpen = false
 };
 
 // One row per available résumé: what it's for, plus View and Download.
-export const ResumeOptions = ({ tone = "light" }) => {
+// `stacked` keeps text above the buttons for narrow containers like sidebars.
+export const ResumeOptions = ({ tone = "light", stacked = false }) => {
   const dark = tone === "dark";
   return (
     <ul className="space-y-3">
       {resumes.map((resume) => (
         <li
           key={resume.id}
-          className={`flex flex-col gap-3 rounded-lg p-4 sm:flex-row sm:items-center sm:justify-between ${
+          className={`flex flex-col gap-3 rounded-lg p-4 ${stacked ? "" : "sm:flex-row sm:items-center sm:justify-between"} ${
             dark ? "bg-white/5 ring-1 ring-white/10" : "bg-canvas ring-1 ring-line"
           }`}
         >
@@ -63,10 +64,11 @@ export const ResumeOptions = ({ tone = "light" }) => {
             <p className={`font-medium ${dark ? "text-white" : "text-ink"}`}>{resume.title}</p>
             <p className={`text-sm ${dark ? "text-slate-300" : "text-body"}`}>For {resume.fit}</p>
           </div>
-          <div className="flex shrink-0 gap-2">
+          <div className={`${stacked ? "grid grid-cols-2" : "flex shrink-0"} gap-2`}>
             <a
               href={resume.href}
               download={resume.filename}
+              data-track={`resume-download-${resume.id}`}
               className={dark ? "btn bg-white text-ink hover:bg-accent-soft" : "btn-primary"}
             >
               <FiDownload aria-hidden="true" />
@@ -76,6 +78,7 @@ export const ResumeOptions = ({ tone = "light" }) => {
               href={resume.href}
               target="_blank"
               rel="noopener noreferrer"
+              data-track={`resume-view-${resume.id}`}
               className={dark ? "btn border border-white/20 text-white hover:border-white" : "btn-secondary"}
             >
               <FiEye aria-hidden="true" />
@@ -156,6 +159,7 @@ export const CopyEmail = ({ tone = "light" }) => {
       <button
         type="button"
         onClick={copy}
+        data-track="contact-copy-email"
         className={`inline-flex min-h-[44px] items-center gap-2 text-sm font-medium ${
           tone === "dark" ? "text-slate-300 hover:text-white" : "text-body hover:text-ink"
         }`}

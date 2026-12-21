@@ -21,7 +21,7 @@ module.exports = {
         },
       },
       maxWidth: {
-        content: "80rem",
+        content: "82.5rem",
         prose: "42rem",
       },
       letterSpacing: {

@@ -39,6 +39,7 @@ export const expertise = [
 export const certification = {
   title: "AWS Certified AI Practitioner",
   issuer: "Amazon Web Services",
+  level: "Foundational level",
   year: "2025",
   verifyUrl: "https://www.credly.com/badges/6e18420f-a7be-40c8-adee-7a90ff497a54",
 };

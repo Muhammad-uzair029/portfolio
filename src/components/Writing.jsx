@@ -16,25 +16,26 @@ const Writing = () => (
         <li key={article.url} className="reveal">
           <a
             href={article.url}
+            data-track="article-open"
             target="_blank"
             rel="noopener noreferrer"
             className="group card flex h-full flex-col p-6 transition hover:border-slate-300 hover:shadow-lift"
           >
-            <p className="text-xs font-medium text-accent">
+            <p className="text-[13px] font-medium text-accent">
               {article.topic} <span className="text-subtle">· {article.date}</span>
             </p>
-            <h3 className="mt-2 text-base font-semibold leading-snug group-hover:text-accent-strong">
+            <h3 className="mt-2 text-lg font-semibold leading-snug group-hover:text-accent-strong">
               {article.title}
               <FiArrowUpRight aria-hidden="true" className="ml-1 inline h-4 w-4 align-[-2px] text-subtle" />
             </h3>
-            <p className="mt-2 text-sm leading-relaxed">{article.description}</p>
+            <p className="mt-2 text-base leading-relaxed">{article.description}</p>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
       ))}
     </ul>
     <p className="reveal mt-6">
-      <ExternalLink href={profile.medium}>View all articles on Medium</ExternalLink>
+      <ExternalLink href={profile.medium} data-track="article-all">View all articles on Medium</ExternalLink>
     </p>
   </Section>
 );

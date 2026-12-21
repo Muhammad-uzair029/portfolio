@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import App from "./App";
 import { resumes } from "./data/profile";
+import { caseStudies, featuredStudies } from "./data/caseStudies";
 
 beforeAll(() => {
   window.IntersectionObserver = class {
@@ -9,6 +10,8 @@ beforeAll(() => {
     disconnect() {}
   };
 });
+
+afterEach(() => window.history.pushState({}, "", "/"));
 
 test("hero leads with name, title and headline", () => {
   render(<App />);
@@ -28,20 +31,32 @@ test("only distinct résumés are offered, from the base path, with no Google Do
 test("sections follow the agreed order", () => {
   const { container } = render(<App />);
   const ids = [...container.querySelectorAll("main > section[id]")].map((s) => s.id);
-  expect(ids).toEqual(["top", "expertise", "work", "experience", "services", "more-work", "credentials", "writing", "contact"]);
+  expect(ids).toEqual(["top", "impact", "expertise", "work", "experience", "services", "more-work", "credentials", "writing", "contact"]);
 });
 
-test("every featured case study has an expandable detail section", () => {
+test("featured cards are compact links to their own pages, with nothing expandable", () => {
   render(<App />);
   const work = screen.getByRole("region", { name: "Featured case studies" });
-  expect(within(work).getAllByRole("article")).toHaveLength(6);
-  expect(within(work).getAllByText("Read case study")).toHaveLength(6);
+  expect(within(work).getAllByRole("article")).toHaveLength(featuredStudies.length);
+  expect(work.querySelector("details")).toBeNull();
+  featuredStudies.forEach((s) =>
+    expect(within(work).getByRole("link", { name: s.name })).toHaveAttribute("href", `/work/${s.slug}/`)
+  );
 });
 
-test("every in-page link points at an existing element", () => {
+test("every homepage anchor points at an existing section", () => {
   const { container } = render(<App />);
-  const anchors = [...container.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href").slice(1));
-  anchors.forEach((id) => expect(container.querySelector(`#${id}`)).not.toBeNull());
+  const ids = [...container.querySelectorAll('a[href^="/#"]')].map((a) => a.getAttribute("href").slice(2));
+  expect(ids.length).toBeGreaterThan(5);
+  ids.forEach((id) => expect(container.querySelector(`#${id}`)).not.toBeNull());
+});
+
+test.each(caseStudies.map((s) => [s.slug, s.name]))("case-study page /work/%s/ renders %s", (slug, name) => {
+  window.history.pushState({}, "", `/work/${slug}/`);
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(name);
+  ["Problem", "My role", "Approach", "Outcome"].forEach((term) => expect(screen.getByText(term)).toBeInTheDocument());
+  expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
 });
 
 test("copy-email control announces its result to assistive tech", () => {

@@ -57,7 +57,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center rounded-md bg-canvas px-2 py-0.5 text-xs font-medium text-body ring-1 ring-inset ring-line;
+    @apply inline-flex items-center rounded-md bg-canvas px-2.5 py-1 text-[13px] font-medium text-body ring-1 ring-inset ring-line;
   }
 
   /* Native <details> disclosure, styled once for case studies and experience. */

@@ -2,14 +2,15 @@ import React, { useEffect, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { profile } from "../data/profile";
 import { ResumeMenu, ResumeOptions } from "./ui";
+import { homeHref } from "../lib/routes";
 
 const navLinks = [
-  { label: "Expertise", href: "#expertise" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Services", href: "#services" },
-  { label: "Writing", href: "#writing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Impact", id: "impact" },
+  { label: "Expertise", id: "expertise" },
+  { label: "Work", id: "work" },
+  { label: "Experience", id: "experience" },
+  { label: "Services", id: "services" },
+  { label: "Contact", id: "contact" },
 ];
 
 const Navbar = () => {
@@ -29,11 +30,11 @@ const Navbar = () => {
     if (!("IntersectionObserver" in window)) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => entry.isIntersecting && setActive(`#${entry.target.id}`));
+        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id));
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    ["top", ...navLinks.map((link) => link.href.slice(1))]
+    ["top", ...navLinks.map((link) => link.id)]
       .map((id) => document.getElementById(id))
       .forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
@@ -55,19 +56,19 @@ const Navbar = () => {
       }`}
     >
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
-        <a href="#top" onClick={close} className="flex flex-col leading-tight">
+        <a href={homeHref("top")} onClick={close} className="flex flex-col leading-tight">
           <span className="text-[15px] font-semibold text-ink">{profile.name}</span>
           <span className="hidden text-xs text-subtle sm:block">{profile.title}</span>
         </a>
 
         <ul className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.id}>
               <a
-                href={link.href}
-                aria-current={active === link.href ? "location" : undefined}
-                className={`relative py-2 text-sm transition-colors hover:text-ink after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
-                  active === link.href ? "text-ink after:scale-x-100" : "text-body after:scale-x-0"
+                href={homeHref(link.id)}
+                aria-current={active === link.id ? "location" : undefined}
+                className={`relative py-2 text-[15px] transition-colors hover:text-ink after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
+                  active === link.id ? "text-ink after:scale-x-100" : "text-body after:scale-x-0"
                 }`}
               >
                 {link.label}
@@ -95,12 +96,12 @@ const Navbar = () => {
         <div className="container-page max-h-[calc(100vh-4rem)] overflow-y-auto py-3">
           <ul>
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.id}>
                 <a
-                  href={link.href}
+                  href={homeHref(link.id)}
                   onClick={close}
-                  aria-current={active === link.href ? "location" : undefined}
-                  className={`block py-3 text-base ${active === link.href ? "font-medium text-accent" : "text-ink"}`}
+                  aria-current={active === link.id ? "location" : undefined}
+                  className={`block py-3 text-base ${active === link.id ? "font-medium text-accent" : "text-ink"}`}
                 >
                   {link.label}
                 </a>

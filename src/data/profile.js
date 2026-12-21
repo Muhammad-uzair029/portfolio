@@ -39,11 +39,23 @@ export const resumes = [
   },
 ].filter((resume) => resume.available);
 
-export const highlights = [
-  { value: "6+", label: "years building production software" },
-  { value: "6", label: "engineers led" },
-  { value: "4", label: "concurrent client projects" },
-  { value: "AWS", label: "Certified AI Practitioner", href: "https://www.credly.com/badges/6e18420f-a7be-40c8-adee-7a90ff497a54" },
+// Roles the profile is a fit for, shown once in the hero.
+export const roleFit = ["Senior AI Engineer", "LLM & RAG Engineer", "AI Agent Engineer", "Technical Lead", "Engineering Lead"];
+
+// `scope` says whose achievement each number is, so product-level metrics
+// aren't read as personal ones.
+export const impact = [
+  { value: "~15,000", label: "users a day on Engagemo AI", scope: "Product metric · I'm Technical Lead", study: "engagemo" },
+  { value: "Zero downtime", label: "moving ~5,000 users from Contabo to AWS", scope: "My delivery", study: "engagemo" },
+  { value: "6 engineers", label: "led across 4 concurrent client projects", scope: "Leadership" },
+  { value: "27", label: "reusable Claude Code skills in SkillFacet", scope: "Built by me", study: "skillfacet" },
+  { value: "6+ years", label: "building production software", scope: "Experience" },
+  {
+    value: "AWS",
+    label: "Certified AI Practitioner",
+    scope: "Credential",
+    href: "https://www.credly.com/badges/6e18420f-a7be-40c8-adee-7a90ff497a54",
+  },
 ];
 
 const mailto = (subject, body = "") =>

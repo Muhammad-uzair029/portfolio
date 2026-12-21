@@ -10,14 +10,14 @@ const Credentials = () => (
     <div className="grid gap-4 lg:grid-cols-3">
       <article className="reveal card p-6">
         <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
-          <FiAward aria-hidden="true" /> Professional certification
+          <FiAward aria-hidden="true" /> AWS certification
         </p>
         <h3 className="mt-3 text-lg font-semibold">{certification.title}</h3>
         <p className="mt-1 text-sm">
-          {certification.issuer} · {certification.year}
+          {certification.issuer} · {certification.level} · {certification.year}
         </p>
         <p className="mt-4 text-sm">
-          <ExternalLink href={certification.verifyUrl} className="link inline-flex items-center gap-1.5">
+          <ExternalLink href={certification.verifyUrl} data-track="credential-verify" className="link inline-flex items-center gap-1.5">
             <FiCheckCircle aria-hidden="true" /> Verify on Credly
           </ExternalLink>
         </p>
@@ -45,7 +45,7 @@ const Credentials = () => (
         <p className="mt-1 text-sm">{education.school}</p>
         <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-subtle">Public work</p>
         <p className="mt-2 text-sm">
-          <ExternalLink href={profile.github} className="link inline-flex items-center gap-1.5">
+          <ExternalLink href={profile.github} data-track="social-github" className="link inline-flex items-center gap-1.5">
             <FaGithub aria-hidden="true" /> GitHub repositories
           </ExternalLink>
         </p>
