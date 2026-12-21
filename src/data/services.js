@@ -27,7 +27,7 @@ export const services = [
     outcome: "Repetitive work handed to LLM-driven automation that fits the tools you already use.",
     examples: [
       { label: "ORYN", href: "#more-work" },
-      { label: "SkillFacet", href: "#case-skillfacet" },
+      { label: "SkillFacet", href: "#more-work" },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const services = [
     outcome: "Better output quality from an AI feature you've shipped, and hosting that doesn't interrupt users.",
     examples: [
       { label: "PersonAI", href: "#case-personai" },
-      { label: "AI Writing Coach", href: "#case-ai-writing-coach" },
+      { label: "Engagemo AI", href: "#case-engagemo" },
     ],
   },
   {

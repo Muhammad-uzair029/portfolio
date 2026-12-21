@@ -1,10 +1,67 @@
 // Featured case studies. Every statement traces to the résumé, the owner's
 // answers, or (SkillFacet) its public README. Nothing here is estimated.
-// `wide` cards span two columns on xl screens so seven cards fill a 3×3 grid.
 export const caseStudies = [
   {
+    slug: "thriveplanet",
+    name: "ThrivePlanet Commission Engine",
+    category: "Multi-country commission engine · Client project",
+    period: "SoftAims, 2026",
+    role: "Engineer · security & code audit owner",
+    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment.",
+    outcome: "Built a multi-country commission engine with placement rules, a per-country tax layer and an immutable ledger.",
+    tech: [],
+    details: {
+      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries.",
+      challenges: [
+        "Applying placement rules consistently when calculating commissions.",
+        "Handling tax differently for each country.",
+        "Keeping a commission record that can't be altered after the fact.",
+      ],
+      responsibilities: "Built the commission engine and owned its security and code audit.",
+      architecture: [
+        "Placement-rules layer that determines how commissions are assigned.",
+        "Per-country tax layer applied to commission calculations.",
+        "Immutable ledger for commission records.",
+      ],
+      outcomes: [
+        "Multi-country commission engine with placement rules, per-country tax and an immutable ledger.",
+        "Owned the engine's security and code audit.",
+      ],
+    },
+  },
+  {
+    slug: "govworx-commscoach",
+    name: "GovWorx CommsCoach",
+    category: "AI for 911 communication centres · Client project",
+    period: "Nov 2024 – Dec 2025",
+    role: "Full Stack Engineer",
+    problem: "911 centres need consistent call QA, training simulations and real-time guidance for operators.",
+    outcome: "Brought the entire coaching application to WCAG 2.1 compliance and built a sign-off engine shared by several portals.",
+    tech: ["Java", "Spring Boot", "React", "AWS EventBridge", "SQS"],
+    links: [{ label: "govworx.ai", href: "https://www.govworx.ai/" }],
+    details: {
+      context:
+        "CommsCoach is an AI-powered platform for 911 emergency communication centres, covering call QA, training simulations and real-time guidance.",
+      challenges: [
+        "Turning 911 call recordings and CAD notes into structured operator feedback.",
+        "Serving several portals from one sign-off workflow for 911 events and officer reports.",
+      ],
+      responsibilities:
+        "Built features, worked on the backend of the AI evaluation flow and designed the sign-off engine.",
+      architecture: [
+        "Java Spring Boot sign-off engine serving multiple portals.",
+        "REST APIs, microservices and reporting modules.",
+        "AWS EventBridge (polling optimised) and SQS for event processing.",
+      ],
+      outcomes: [
+        "Entire coaching React application brought to WCAG 2.1 compliance.",
+        "Optimised AWS EventBridge polling and integrated SQS for event processing.",
+      ],
+      stack: ["Java", "Spring Boot", "React", "AWS EventBridge", "SQS", "REST"],
+    },
+  },
+  {
     slug: "personai",
-    wide: true,
     name: "PersonAI",
     category: "Multi-agent AI planner · Client project",
     period: "Dec 2025 – Mar 2026",
@@ -51,114 +108,18 @@ export const caseStudies = [
     },
   },
   {
-    slug: "govworx-commscoach",
-    name: "GovWorx CommsCoach",
-    category: "AI for 911 communication centres · Client project",
-    period: "Nov 2024 – Dec 2025",
-    role: "Full Stack Engineer",
-    problem: "911 centres need consistent call QA, training simulations and real-time guidance for operators.",
-    outcome: "Brought the entire coaching application to WCAG 2.1 compliance and built a sign-off engine shared by several portals.",
-    tech: ["Java", "Spring Boot", "React", "AWS EventBridge", "SQS"],
-    links: [{ label: "govworx.ai", href: "https://www.govworx.ai/" }],
-    details: {
-      context:
-        "CommsCoach is an AI-powered platform for 911 emergency communication centres, covering call QA, training simulations and real-time guidance.",
-      challenges: [
-        "Turning 911 call recordings and CAD notes into structured operator feedback.",
-        "Serving several portals from one sign-off workflow for 911 events and officer reports.",
-      ],
-      responsibilities:
-        "Built features, worked on the backend of the AI evaluation flow and designed the sign-off engine.",
-      architecture: [
-        "Java Spring Boot sign-off engine serving multiple portals.",
-        "REST APIs, microservices and reporting modules.",
-        "AWS EventBridge (polling optimised) and SQS for event processing.",
-      ],
-      outcomes: [
-        "Entire coaching React application brought to WCAG 2.1 compliance.",
-        "Optimised AWS EventBridge polling and integrated SQS for event processing.",
-      ],
-      stack: ["Java", "Spring Boot", "React", "AWS EventBridge", "SQS", "REST"],
-    },
-  },
-  {
-    slug: "skillfacet",
-    wide: true,
-    name: "SkillFacet",
-    category: "AI engineering workflow tool · Built for my team",
-    period: "2026",
-    role: "Creator",
-    problem: "The team needed one repeatable way to take a feature brief to shipped, verified code with Claude Code across client projects.",
-    outcome: "A desktop app that runs brief → spec → build → verify with Claude Code, plus 27 reusable skills installable with one command.",
-    tech: ["Claude Code", "MCP", "Electron", "React", "TypeScript"],
-    links: [
-      { label: "GitHub", href: "https://github.com/Muhammad-uzair029/codeGem" },
-      { label: "Skills site", href: "https://code-gem-eosin.vercel.app" },
-      {
-        label: "Article",
-        href: "https://medium.com/@muhammaduzairse/my-ai-team-builds-and-fixes-client-apps-using-skills-i-wrote-without-burning-through-tokens-d8fb92ce4bfc",
-      },
-    ],
-    details: {
-      context:
-        "Built for my team, which builds and maintains several client products at once: one workflow, shared skills and a visible process for every project.",
-      challenges: [
-        "Getting consistent, reviewable output from AI agents across different stacks and clients.",
-        "Keeping long agent runs within token budgets and resumable.",
-      ],
-      responsibilities: "Designed and built the app, the skill library and the install tooling.",
-      architecture: [
-        "Electron, React and node-pty desktop app with a built-in Claude Code terminal and live stage tracking.",
-        "Feature-loop: brainstorm, spec, build, verify with self-healing retries, then record learnings.",
-        "Each stage runs in its own sub-agent; a deterministic compile gate runs before AI review.",
-        "Figma handoff through MCP; skills site with one-command install and update scripts.",
-      ],
-      outcomes: [
-        "27 skills installable into any project with one command.",
-        "Auto-updating desktop releases for macOS, Windows and Linux.",
-      ],
-      stack: ["Claude Code", "MCP", "Subagents", "Electron", "React", "TypeScript", "Playwright"],
-    },
-  },
-  {
-    slug: "thriveplanet",
-    name: "ThrivePlanet Commission Engine",
-    category: "Multi-country commission engine · Client project",
-    period: "SoftAims, 2026",
-    role: "Engineer · security & code audit owner",
-    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment.",
-    outcome: "Built a multi-country commission engine with placement rules, a per-country tax layer and an immutable ledger.",
-    tech: [],
-    details: {
-      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries.",
-      challenges: [
-        "Applying placement rules consistently when calculating commissions.",
-        "Handling tax differently for each country.",
-        "Keeping a commission record that can't be altered after the fact.",
-      ],
-      responsibilities: "Built the commission engine and owned its security and code audit.",
-      architecture: [
-        "Placement-rules layer that determines how commissions are assigned.",
-        "Per-country tax layer applied to commission calculations.",
-        "Immutable ledger for commission records.",
-      ],
-      outcomes: [
-        "Multi-country commission engine with placement rules, per-country tax and an immutable ledger.",
-        "Owned the engine's security and code audit.",
-      ],
-    },
-  },
-  {
-    slug: "ai-writing-coach",
-    name: "AI Writing Coach",
-    category: "Production migration · Client project",
+    slug: "engagemo",
+    name: "Engagemo AI",
+    category: "AI learning & assessment · Client project",
     period: "SoftAims, 2026",
     role: "Technical Lead",
-    problem: "A live AI product with about 5,000 users had to leave its host without interrupting them.",
+    problem: "A live AI writing coach with about 5,000 users had to move hosts without interrupting them.",
     outcome: "Migrated from Contabo to AWS EC2 with a zero-downtime cutover.",
     tech: ["AWS EC2"],
+    links: [{ label: "engagemo.ai", href: "https://engagemo.ai/" }],
     details: {
-      context: "An AI writing coach in production with about 5,000 users.",
+      context:
+        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows. Its AI writing coach had about 5,000 users.",
       responsibilities: "Migrated the product from Contabo to AWS EC2.",
       outcomes: ["About 5,000 users moved to AWS with zero downtime."],
     },
@@ -194,6 +155,12 @@ export const caseStudies = [
 ];
 
 export const moreProjects = [
+  {
+    name: "SkillFacet",
+    note: "Desktop app built for my team that runs brief → spec → build → verify with Claude Code, plus 27 reusable skills installable with one command.",
+    tech: "Claude Code · MCP · Electron · React · TypeScript",
+    href: "https://github.com/Muhammad-uzair029/codeGem",
+  },
   {
     name: "ORYN",
     note: "LinkedIn and Twitter outreach automation: 80% higher automation efficiency, zero campaign step failures, 25% scraping improvement.",
