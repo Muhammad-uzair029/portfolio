@@ -1,0 +1,6 @@
+layout: single-root
+workspaces:
+  - name: portfolio
+    path: .
+    kind: web-spa (create-react-app 5, React 18, Tailwind 3)
+deploy: GitHub Pages, branch gh-pages, path / , base /portfolio/
