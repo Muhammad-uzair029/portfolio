@@ -1,6 +1,6 @@
 // Five competency groups. `summary` is written for non-technical readers;
 // `core` and `also` hold the depth for CTOs. Items are on the résumé or
-// confirmed by the owner (Amazon Bedrock and the Engagemo AI stack, 2026-12-22).
+// confirmed by the owner (Amazon Bedrock, the Engagemo AI stack and React Native, 2026-12-22).
 export const languages = ["TypeScript / JavaScript", "Python", "Java"];
 
 export const expertise = [
@@ -20,7 +20,7 @@ export const expertise = [
     area: "Frontend Engineering",
     summary: "Fast, accessible interfaces for complex products.",
     core: ["React", "Next.js", "TypeScript"],
-    also: "Tailwind CSS, Fabric.js, WCAG 2.1 accessibility",
+    also: "React Native, Tailwind CSS, Fabric.js, WCAG 2.1 accessibility",
   },
   {
     area: "Cloud & Infrastructure",

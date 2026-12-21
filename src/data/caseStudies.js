@@ -12,12 +12,12 @@ export const caseStudies = [
     problem:
       "Universities wanted writing, speaking and oral-defense work assessed with AI feedback, grading and analysis in one platform.",
     outcome:
-      "A multi-model AI platform (OpenAI, Gemini, Amazon Bedrock and speech AI) for feedback, grading, oral defense and document search, moved to AWS with zero downtime for about 5,000 users.",
+      "A multi-model AI platform (OpenAI, Gemini, Amazon Bedrock and speech AI) for feedback, grading, oral defense and document search, serving about 15,000 users a day.",
     tech: ["LangChain", "OpenAI", "Google Gemini", "Amazon Bedrock", "ElevenLabs"],
     links: [{ label: "engagemo.ai", href: "https://engagemo.ai/" }],
     details: {
       context:
-        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows, with about 5,000 users.",
+        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows, used by about 15,000 users a day.",
       challenges: [
         "Different AI tasks need different depth, from quick feedback to full grading and performance reports.",
         "Turning spoken answers and scanned or photographed student work into text the AI can assess.",
@@ -34,7 +34,8 @@ export const caseStudies = [
       ],
       outcomes: [
         "One platform covering AI writing feedback and grading, oral defense, speaking assessment and document search.",
-        "About 5,000 users moved to AWS with zero downtime.",
+        "About 15,000 users a day on the platform.",
+        "Moved from Contabo to AWS EC2 with zero downtime (about 5,000 users at the time of the migration).",
       ],
       stack: [
         "LangChain",
@@ -55,7 +56,7 @@ export const caseStudies = [
     period: "Nov 2024 – Dec 2025",
     role: "Full Stack Engineer",
     problem: "911 centres need consistent call QA, training simulations and real-time guidance for operators.",
-    outcome: "Worked on the AI evaluation backend that scores 911 call recordings and CAD notes into operator feedback, and built a sign-off engine shared by several portals.",
+    outcome: "Worked on the AI evaluation and AI report-analysis backend that turns 911 call recordings and CAD notes into operator feedback reports, and built a shared sign-off engine.",
     tech: ["Java", "Spring Boot", "React", "AWS EventBridge", "SQS"],
     links: [{ label: "govworx.ai", href: "https://www.govworx.ai/" }],
     details: {
@@ -66,13 +67,15 @@ export const caseStudies = [
         "Serving several portals from one sign-off workflow for 911 events and officer reports.",
       ],
       responsibilities:
-        "Built features, worked on the backend of the AI evaluation flow and designed the sign-off engine.",
+        "Built features, worked on the backend of the AI evaluation and report-analysis flow, and designed the sign-off engine.",
       architecture: [
+        "AI evaluation flow that scores 911 call recordings and CAD notes, with AI report analysis producing operator feedback reports.",
         "Java Spring Boot sign-off engine serving multiple portals.",
         "REST APIs, microservices and reporting modules.",
         "AWS EventBridge (polling optimised) and SQS for event processing.",
       ],
       outcomes: [
+        "AI report analysis turning 911 calls and CAD notes into operator feedback reports.",
         "Entire coaching React application brought to WCAG 2.1 compliance.",
         "Optimised AWS EventBridge polling and integrated SQS for event processing.",
       ],
@@ -117,7 +120,7 @@ export const caseStudies = [
     role: "Technical Lead: architecture and compliance owner",
     problem: "Wound images had to be analysed by AI and turned into a report for each patient, under HIPAA requirements.",
     outcome: "Led a product that uses AI to analyse wound images and generate per-patient reports, owning its architecture and HIPAA compliance approach.",
-    tech: [],
+    tech: ["NestJS", "Next.js", "React Native"],
     details: {
       context:
         "An AI wound-detection product for a healthcare client. The client is not named here.",
@@ -126,12 +129,14 @@ export const caseStudies = [
       architecture: [
         "AI image analysis of each patient's wound images.",
         "A report generated for each patient from the analysis.",
+        "NestJS backend, Next.js web app and React Native mobile app.",
         "Architecture designed around HIPAA requirements for patient data.",
       ],
       outcomes: [
         "AI wound-image analysis with an individual report for every patient.",
         "Owned the architecture and the approach to meeting HIPAA requirements.",
       ],
+      stack: ["NestJS", "Next.js", "React Native", "AI image analysis"],
     },
   },
   {
