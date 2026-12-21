@@ -16,7 +16,7 @@ export const experience = [
         summary:
           "Lead 6 engineers across 4 concurrent client projects and own architecture sign-off, security and delivery.",
         achievements: [
-          "Led a healthcare AI wound-detection product built to HIPAA requirements, owning architecture and compliance.",
+          "Led a healthcare AI wound-detection product (AI image analysis and per-patient reports) built to HIPAA requirements, owning architecture and compliance.",
           "Built an AI résumé-ranking pipeline (NestJS, pgvector, BullMQ) that scores candidates with LLM evaluation.",
           "Made Claude Code the team standard (CLAUDE.md, skills, subagents, MCP).",
         ],
@@ -38,7 +38,7 @@ export const experience = [
           { name: "PersonAI", role: "Full Stack AI Engineer", period: "Dec 2025 – Mar 2026", note: "9-crew multi-agent pipeline, RAG and a NestJS backend." },
           { name: "GovWorx CommsCoach", role: "Full Stack Engineer", period: "Nov 2024 – Dec 2025", note: "AI evaluation backend, Spring Boot sign-off engine, WCAG 2.1." },
           { name: "Illuscriber", role: "Team Lead", period: "Jul 2024 – Dec 2024", note: "PSD-to-Canvas architecture, code review, deployment pipelines." },
-          { name: "PDFEditor", role: "Senior Software Engineer", period: "Jan 2024 – Oct 2024", note: "Sole engineer, design to production on AWS." },
+          { name: "PDFEditor", role: "Senior Software Engineer", period: "Jan 2024 – Oct 2024", note: "Sole engineer, design to production on AWS, including RAG search on Amazon Bedrock." },
           { name: "ORYN", role: "Senior Software Engineer", period: "Mar 2023 – Jan 2024", note: "Outreach automation; began before joining SoftAims." },
         ],
       },

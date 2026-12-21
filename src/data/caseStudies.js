@@ -1,5 +1,6 @@
 // Featured case studies. Every statement traces to the résumé, the owner's
-// answers, or (SkillFacet) its public README. Nothing here is estimated.
+// answers (including healthcare image analysis and PDFEditor's Bedrock RAG
+// search, added 2026-12-22), or SkillFacet's public README. Nothing is estimated.
 export const caseStudies = [
   {
     slug: "engagemo",
@@ -25,7 +26,7 @@ export const caseStudies = [
     period: "Nov 2024 – Dec 2025",
     role: "Full Stack Engineer",
     problem: "911 centres need consistent call QA, training simulations and real-time guidance for operators.",
-    outcome: "Brought the entire coaching application to WCAG 2.1 compliance and built a sign-off engine shared by several portals.",
+    outcome: "Worked on the AI evaluation backend that scores 911 call recordings and CAD notes into operator feedback, and built a sign-off engine shared by several portals.",
     tech: ["Java", "Spring Boot", "React", "AWS EventBridge", "SQS"],
     links: [{ label: "govworx.ai", href: "https://www.govworx.ai/" }],
     details: {
@@ -85,15 +86,23 @@ export const caseStudies = [
     category: "Healthcare AI · Client project (client name withheld)",
     period: "SoftAims, 2026",
     role: "Technical Lead: architecture and compliance owner",
-    problem: "An AI wound-detection product for a healthcare client, subject to HIPAA requirements.",
-    outcome: "Led the product, owning its architecture and HIPAA compliance approach.",
+    problem: "Wound images had to be analysed by AI and turned into a report for each patient, under HIPAA requirements.",
+    outcome: "Led a product that uses AI to analyse wound images and generate per-patient reports, owning its architecture and HIPAA compliance approach.",
     tech: [],
     details: {
       context:
-        "An AI wound-detection product for a healthcare client. The client is not named here, and no further project details are published.",
+        "An AI wound-detection product for a healthcare client. The client is not named here.",
       responsibilities:
         "Led the product as Technical Lead, owning the architecture and the compliance approach.",
-      outcomes: ["Owned the architecture and the approach to meeting HIPAA requirements."],
+      architecture: [
+        "AI image analysis of each patient's wound images.",
+        "A report generated for each patient from the analysis.",
+        "Architecture designed around HIPAA requirements for patient data.",
+      ],
+      outcomes: [
+        "AI wound-image analysis with an individual report for every patient.",
+        "Owned the architecture and the approach to meeting HIPAA requirements.",
+      ],
     },
   },
   {
@@ -127,29 +136,32 @@ export const caseStudies = [
   {
     slug: "pdfeditor",
     name: "PDFEditor",
-    category: "Cloud PDF editing SaaS · Client project",
+    category: "PDF editing SaaS with AI search · Client project",
     period: "Jan 2024 – Oct 2024",
     role: "Senior Software Engineer · sole engineer",
-    problem: "Users needed to edit, sign and fill PDFs in the browser on desktop and mobile, and pay for it.",
-    outcome: "Built the product alone from first design to production, including subscriptions and checkout.",
-    tech: ["Next.js", "NestJS", "Prisma", "Fabric.js", "AWS"],
+    problem: "Users needed to edit, sign and fill PDFs in the browser, find what they need in their documents, and pay for it.",
+    outcome: "Built the product alone from design to production, including AI search with RAG on Amazon Bedrock, subscriptions and checkout.",
+    tech: ["Amazon Bedrock", "RAG", "Next.js", "NestJS", "Fabric.js"],
     details: {
-      context: "A cloud PDF editing and conversion SaaS.",
+      context: "A cloud PDF editing and conversion SaaS with AI-powered search.",
       challenges: [
         "A full editor in the browser: text, annotation, signing, forms and page management on desktop and mobile.",
+        "Letting users search their documents with AI, grounded in the documents' own content.",
         "Turning free users into paying customers, and keeping marketing attribution accurate.",
       ],
       responsibilities: "Only engineer on the product, from first design to production.",
       architecture: [
         "Next.js front end and NestJS API with Prisma and Clerk.",
+        "AI search built with retrieval-augmented generation (RAG) on Amazon Bedrock, using Bedrock's vector database.",
         "AWS Application Load Balancer across app servers with health checks; S3 for files.",
         "Automated deployments with separate staging and production environments.",
       ],
       outcomes: [
+        "AI-powered document search with RAG on Amazon Bedrock.",
         "Sign-up, subscription and checkout flows converting free users to paying customers.",
         "Google Ads conversion tracking and analytics, restoring lost ad attribution.",
       ],
-      stack: ["Next.js", "NestJS", "Prisma", "Fabric.js", "Clerk", "AWS ALB", "EC2", "S3", "CI/CD"],
+      stack: ["Amazon Bedrock", "RAG", "Vector database", "Next.js", "NestJS", "Prisma", "Fabric.js", "Clerk", "AWS ALB", "EC2", "S3", "CI/CD"],
     },
   },
 ];

@@ -10,8 +10,8 @@ export const services = [
     title: "RAG & knowledge assistants",
     outcome: "LLM output grounded in your own data instead of generic model answers.",
     examples: [
+      { label: "PDFEditor", href: "#case-pdfeditor" },
       { label: "PersonAI", href: "#case-personai" },
-      { label: "AI résumé ranking", href: "#more-work" },
     ],
   },
   {
