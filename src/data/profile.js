@@ -8,9 +8,12 @@ export const profile = {
   currentRole: "Technical Team Lead at SoftAims",
   location: "Lahore, Pakistan",
   availability: "Open to remote opportunities worldwide",
+  availabilityShort: "Open to remote work",
   headline: "Building production AI systems. Leading teams that deliver.",
   intro:
     "I specialize in AI agents, RAG systems, scalable SaaS platforms and cloud architecture. I combine hands-on engineering with technical leadership to turn complex business requirements into reliable production software.",
+  // Phone-width version of `intro`; the full text stays in the HTML.
+  introShort: "AI agents, RAG and scalable SaaS on AWS, with hands-on technical leadership.",
   email: "muhammaduzairse@gmail.com",
   linkedin: "https://www.linkedin.com/in/muhammad-uzair-b20452168",
   github: "https://github.com/Muhammad-uzair029",

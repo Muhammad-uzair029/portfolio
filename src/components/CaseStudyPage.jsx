@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { FiArrowLeft, FiArrowRight, FiMail } from "react-icons/fi";
 import { ExternalLink, ResumeOptions } from "./ui";
 import ArchitectureFigure from "./ArchitectureFigure";
+import NotFound from "./NotFound";
 import { caseStudies, findStudy } from "../data/caseStudies";
 import { emails, profile } from "../data/profile";
 import { homeHref, studyHref } from "../lib/routes";
@@ -70,18 +71,7 @@ const CaseStudyPage = ({ slug }) => {
     if (study) document.title = studyTitle(study);
   }, [study]);
 
-  if (!study) {
-    return (
-      <section className="container-page py-24">
-        <h1 className="text-3xl font-semibold">Case study not found</h1>
-        <p className="mt-3">
-          <a href={homeHref("work")} className="link">
-            See all case studies
-          </a>
-        </p>
-      </section>
-    );
-  }
+  if (!study) return <NotFound />;
 
   const { details } = study;
 

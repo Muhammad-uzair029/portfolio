@@ -3,7 +3,7 @@
 // Perplexity, Claude, etc.) see the full text, and case-study URLs like
 // /portfolio/work/personai/ exist as real files on GitHub Pages. Each page
 // gets its own title, description, canonical URL, social tags and JSON-LD.
-// Also writes sitemap.xml. The client keeps using createRoot, which replaces
+// Also writes sitemap.xml and a noindex 404.html for unknown URLs. The client keeps using createRoot, which replaces
 // this markup on load.
 const fs = require("fs");
 const path = require("path");
@@ -88,6 +88,12 @@ const studyHead = (html, { url, title, description, name }) => {
     author: { "@id": PERSON_ID },
     isPartOf: { "@id": `${SITE}#website` },
   };
+  // The homepage graph's ProfilePage node describes the homepage only.
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (match, json) => {
+    const data = JSON.parse(json);
+    data["@graph"] = data["@graph"].filter((node) => node["@type"] !== "ProfilePage");
+    return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  });
   return html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld)}</script></head>`);
 };
 
@@ -110,6 +116,15 @@ const studyHead = (html, { url, title, description, name }) => {
     urls.push(url);
     console.log(`prerender: /${route.path} (${page.markup.length} chars)`);
   }
+
+  const notFound = await render(`${SITE}this-page-does-not-exist/`);
+  if (!notFound.markup.includes("not-found-title")) throw new Error("prerender: 404 page did not render");
+  let notFoundHtml = template.replace('<div id="root"></div>', `<div id="root">${notFound.markup}</div>`);
+  notFoundHtml = notFoundHtml
+    .replace(/<title>[^<]*<\/title>/, `<title>${notFound.title}</title>`)
+    .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />');
+  fs.writeFileSync(path.join(BUILD_DIR, "404.html"), notFoundHtml);
+  console.log("prerender: 404.html");
 
   const today = new Date().toISOString().slice(0, 10);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

@@ -5,6 +5,7 @@ import Impact from "./components/Impact";
 import Expertise from "./components/Expertise";
 import CaseStudies from "./components/CaseStudies";
 import CaseStudyPage from "./components/CaseStudyPage";
+import NotFound from "./components/NotFound";
 import Experience from "./components/Experience";
 import Services from "./components/Services";
 import MoreProjects from "./components/MoreProjects";
@@ -51,7 +52,11 @@ const App = () => {
         Skip to content
       </a>
       <Navbar />
-      <main id="main">{route.page === "study" ? <CaseStudyPage slug={route.slug} /> : <Home />}</main>
+      <main id="main">
+        {route.page === "study" && <CaseStudyPage slug={route.slug} />}
+        {route.page === "notFound" && <NotFound />}
+        {route.page === "home" && <Home />}
+      </main>
       <Footer />
     </>
   );

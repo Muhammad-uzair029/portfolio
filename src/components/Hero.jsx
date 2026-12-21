@@ -35,32 +35,33 @@ const Portrait = ({ className, sizes, media, priority = false }) => (
 const primaryResume = resumes[0];
 
 const Hero = () => (
-  <section id="top" aria-labelledby="hero-title" className="pt-10 pb-12 sm:pt-14 sm:pb-14">
+  <section id="top" aria-labelledby="hero-title" className="pt-6 pb-8 sm:pt-14 sm:pb-14">
     <div className="container-page grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
       <div>
         <div className="flex items-center gap-4">
           <div className="shrink-0 lg:hidden">
-            <Portrait media="(max-width: 1023px)" sizes="88px" priority className="h-[88px] w-[88px] rounded-full object-cover ring-1 ring-line" />
+            <Portrait media="(max-width: 1023px)" sizes="(max-width: 639px) 72px, 88px" priority className="h-[72px] w-[72px] rounded-full object-cover ring-1 ring-line sm:h-[88px] sm:w-[88px]" />
           </div>
           <div>
-            <h1 id="hero-title" className="text-4xl font-semibold tracking-tightest sm:text-5xl">
+            <h1 id="hero-title" className="text-[2rem] font-semibold leading-tight tracking-tightest sm:text-5xl">
               {profile.name}
             </h1>
-            <p className="mt-1.5 text-lg font-medium text-accent sm:text-xl">{profile.title}</p>
+            <p className="mt-1 text-base font-medium text-accent sm:mt-1.5 sm:text-xl">{profile.title}</p>
           </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-snug tracking-tight text-ink [text-wrap:balance] sm:text-[2rem]">
+        <p className="mt-5 max-w-3xl text-xl font-semibold leading-snug tracking-tight text-ink [text-wrap:balance] sm:mt-6 sm:text-[2rem]">
           {profile.headline}
         </p>
-        <p className="mt-4 max-w-prose text-base leading-relaxed sm:text-lg">{profile.intro}</p>
+        <p className="mt-3 text-base leading-relaxed sm:hidden">{profile.introShort}</p>
+        <p className="mt-4 hidden max-w-prose text-lg leading-relaxed sm:block">{profile.intro}</p>
 
-        <p className="mt-4 max-w-prose text-sm leading-relaxed sm:text-[15px]">
+        <p className="mt-4 hidden max-w-prose text-[15px] leading-relaxed sm:block">
           <span className="font-medium text-ink">Roles I fit: </span>
           {roleFit.join(" · ")}
         </p>
 
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm sm:text-[15px]">
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm sm:mt-4 sm:gap-x-5 sm:gap-y-2 sm:text-[15px]">
           <li className="inline-flex items-center gap-2">
             <FiBriefcase aria-hidden="true" className="text-subtle" /> {profile.currentRole}
           </li>
@@ -68,27 +69,32 @@ const Hero = () => (
             <FiMapPin aria-hidden="true" className="text-subtle" /> {profile.location}
           </li>
           <li className="inline-flex items-center gap-2">
-            <FiGlobe aria-hidden="true" className="text-subtle" /> {profile.availability}
+            <FiGlobe aria-hidden="true" className="text-subtle" />
+            <span className="sm:hidden">{profile.availabilityShort}</span>
+            <span className="hidden sm:inline">{profile.availability}</span>
           </li>
         </ul>
 
-        <div className="mt-7 flex flex-wrap gap-3">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:flex-wrap">
           <a
             href={primaryResume.href}
             download={primaryResume.filename}
             data-track={`resume-download-${primaryResume.id}`}
+            aria-label={`Download ${primaryResume.title} (PDF)`}
             className="btn-primary"
           >
             <FiDownload aria-hidden="true" />
-            Download {primaryResume.title}
+            <span className="sm:hidden">Résumé</span>
+            <span className="hidden sm:inline">Download {primaryResume.title}</span>
           </a>
           <a href={homeHref("work")} className="btn-secondary">
-            View selected work
+            <span className="sm:hidden">View work</span>
+            <span className="hidden sm:inline">View selected work</span>
             <FiArrowRight aria-hidden="true" />
           </a>
         </div>
 
-        <ul className="mt-5 flex flex-wrap items-center gap-x-5 text-sm">
+        <ul className="mt-3 flex flex-wrap items-center gap-x-5 text-sm sm:mt-5">
           <li>
             <ExternalLink href={profile.linkedin} data-track="social-linkedin" className="inline-flex min-h-[44px] items-center gap-2 hover:text-ink">
               <FaLinkedin aria-hidden="true" className="h-4 w-4" /> LinkedIn
@@ -101,7 +107,9 @@ const Hero = () => (
           </li>
           <li>
             <a href={`mailto:${profile.email}`} data-track="contact-email" className="inline-flex min-h-[44px] items-center gap-2 hover:text-ink">
-              <FiMail aria-hidden="true" className="h-4 w-4" /> {profile.email}
+              <FiMail aria-hidden="true" className="h-4 w-4" />
+              <span className="sm:hidden">Email</span>
+              <span className="hidden sm:inline">{profile.email}</span>
             </a>
           </li>
           <li>

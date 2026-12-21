@@ -3,10 +3,12 @@
 // PDFEditor's Bedrock RAG search, the Engagemo AI stack, ThrivePlanet's AI
 // financial oversight, 15k users/day), or SkillFacet's public repo. Nothing is
 // estimated. `diagram` is a simplified architecture built from those same
-// facts; `featured: false` keeps a study off the homepage grid.
+// facts; `featured: false` keeps a study off the homepage grid; `wide` cards
+// span two columns on xl screens so seven cards fill a 3×3 grid.
 export const caseStudies = [
   {
     slug: "engagemo",
+    wide: true,
     name: "Engagemo AI",
     category: "AI learning & assessment · Client project",
     period: "SoftAims, 2026",
@@ -247,7 +249,7 @@ export const caseStudies = [
   },
   {
     slug: "skillfacet",
-    featured: false,
+    wide: true,
     name: "SkillFacet",
     category: "AI engineering workflow tool · Built for my team",
     period: "2026",
@@ -294,12 +296,6 @@ export const caseStudies = [
 ];
 
 export const moreProjects = [
-  {
-    name: "SkillFacet",
-    note: "Desktop app built for my team that runs brief → spec → build → verify with Claude Code, plus 27 reusable skills installable with one command.",
-    tech: "Claude Code · MCP · Electron · React · TypeScript",
-    caseStudy: "skillfacet",
-  },
   {
     name: "ORYN",
     note: "LinkedIn and Twitter outreach automation: 80% higher automation efficiency, zero campaign step failures, 25% scraping improvement.",

@@ -40,7 +40,10 @@ test("featured cards are compact links to their own pages, with nothing expandab
   expect(within(work).getAllByRole("article")).toHaveLength(featuredStudies.length);
   expect(work.querySelector("details")).toBeNull();
   featuredStudies.forEach((s) =>
-    expect(within(work).getByRole("link", { name: s.name })).toHaveAttribute("href", `/work/${s.slug}/`)
+    expect(within(work).getByRole("link", { name: `Read the ${s.name} case study` })).toHaveAttribute(
+      "href",
+      `/work/${s.slug}/`
+    )
   );
 });
 
@@ -57,6 +60,12 @@ test.each(caseStudies.map((s) => [s.slug, s.name]))("case-study page /work/%s/ r
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(name);
   ["Problem", "My role", "Approach", "Outcome"].forEach((term) => expect(screen.getByText(term)).toBeInTheDocument());
   expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
+});
+
+test("unknown URLs render the not-found page", () => {
+  window.history.pushState({}, "", "/no-such-page/");
+  render(<App />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("This page doesn't exist");
 });
 
 test("copy-email control announces its result to assistive tech", () => {
