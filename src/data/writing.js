@@ -1,5 +1,25 @@
-// Published Medium articles, carried over from the previous site.
+// Published Medium articles, newest first (from medium.com/feed/@muhammaduzairse).
 export const articles = [
+  {
+    title: "My AI Team Builds and Fixes Client Apps Using Skills I Wrote, Without Burning Through Tokens",
+    date: "Dec 2026",
+    url: "https://medium.com/@muhammaduzairse/my-ai-team-builds-and-fixes-client-apps-using-skills-i-wrote-without-burning-through-tokens-d8fb92ce4bfc",
+  },
+  {
+    title: "Port 443 Wasn't Enough: Fixing Live Audio Behind a Strict Firewall",
+    date: "Nov 2026",
+    url: "https://medium.com/@muhammaduzairse/port-443-wasnt-enough-fixing-live-audio-behind-a-strict-firewall-0ff8bc5cc58d",
+  },
+  {
+    title: "Three Bugs, One Takeover: How a Username Hijacked Every Account",
+    date: "Jun 2026",
+    url: "https://medium.com/@muhammaduzairse/three-bugs-one-takeover-how-a-username-hijacked-every-account-88834e1d891b",
+  },
+  {
+    title: "Software Engineering is Dead Without Product Thinking",
+    date: "Apr 2026",
+    url: "https://medium.com/@muhammaduzairse/software-engineering-is-dead-without-product-thinking-f7664ddec456",
+  },
   {
     title: "AI is Eating Software: The Last Job Standing",
     date: "Feb 2026",

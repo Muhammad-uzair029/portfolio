@@ -9,7 +9,7 @@ const Writing = () => (
     id="writing"
     eyebrow="Writing"
     title="Writing on AI and engineering"
-    intro="Articles on AI architecture, LLM reliability and engineering practice."
+    intro="Articles on AI architecture, AI-assisted engineering, security and production debugging."
   >
     <ul className="divide-y divide-line border-y border-line">
       {articles.map((article) => (
