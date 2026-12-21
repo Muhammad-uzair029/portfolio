@@ -1,90 +1,140 @@
 import React from "react";
-import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { FiArrowRight, FiBriefcase, FiDownload, FiGlobe, FiMail, FiMapPin } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { profile, proof, resumes } from "../data/profile";
-import portrait from "../assets/portrait.jpg";
-import CountUp from "./CountUp";
+import { profile, resumes, highlights } from "../data/profile";
+import { CopyEmail, ExternalLink } from "./ui";
+import webp176 from "../assets/portrait-w176.webp";
+import webp352 from "../assets/portrait-w352.webp";
+import webp640 from "../assets/portrait-w640.webp";
+import jpg176 from "../assets/portrait-w176.jpg";
+import jpg352 from "../assets/portrait-w352.jpg";
+import jpg640 from "../assets/portrait-w640.jpg";
+
+// Two portraits are rendered (small beside the name on mobile, large on
+// desktop). `media` scopes each to its breakpoint, and the fallback src is a
+// blank pixel, so the hidden one never downloads a real image.
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+const Portrait = ({ className, sizes, media, priority = false }) => (
+  <picture>
+    <source media={media} type="image/webp" srcSet={`${webp176} 176w, ${webp352} 352w, ${webp640} 640w`} sizes={sizes} />
+    <source media={media} srcSet={`${jpg176} 176w, ${jpg352} 352w, ${jpg640} 640w`} sizes={sizes} />
+    <img
+      src={BLANK}
+      alt={`Headshot of ${profile.name}`}
+      width="320"
+      height="320"
+      fetchpriority={priority ? "high" : undefined}
+      decoding="async"
+      className={className}
+    />
+  </picture>
+);
+
+const primaryResume = resumes[0];
 
 const Hero = () => (
-  <section id="top" aria-labelledby="hero-title" className="relative isolate pt-28 pb-16 sm:pt-36 sm:pb-24">
-    <div aria-hidden="true" className="hero-backdrop">
-      <div className="hero-glow hero-glow--teal" />
-      <div className="hero-glow hero-glow--stone" />
-    </div>
-    <div className="container-page">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
-        <div className="max-w-3xl">
-          <div className="mb-6 flex items-center gap-4">
-            <img
-              src={portrait}
-              alt=""
-              width="56"
-              height="56"
-              className="h-14 w-14 rounded-full object-cover lg:hidden"
-            />
+  <>
+    <section id="top" aria-labelledby="hero-title" className="pt-10 pb-12 sm:pt-16 sm:pb-16">
+      <div className="container-page grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <div>
+          <div className="flex items-center gap-4">
+            <div className="shrink-0 lg:hidden">
+              <Portrait media="(max-width: 1023px)" sizes="88px" priority className="h-[88px] w-[88px] rounded-full object-cover ring-1 ring-line" />
+            </div>
             <div>
-              <p className="text-base font-semibold text-ink">{profile.name}</p>
-              <p className="eyebrow mt-1">{profile.title}</p>
+              <h1 id="hero-title" className="text-4xl font-semibold tracking-tightest sm:text-5xl">
+                {profile.name}
+              </h1>
+              <p className="mt-1.5 text-lg font-medium text-accent sm:text-xl">{profile.title}</p>
             </div>
           </div>
 
-          <h1 id="hero-title" className="text-4xl font-semibold leading-[1.08] tracking-tightest sm:text-5xl lg:text-6xl">
+          <p className="mt-6 max-w-3xl text-2xl font-semibold leading-snug tracking-tight text-ink [text-wrap:balance] sm:text-[2rem]">
             {profile.headline}
-          </h1>
+          </p>
+          <p className="mt-4 max-w-prose text-base leading-relaxed sm:text-lg">{profile.intro}</p>
 
-          <p className="mt-6 max-w-prose text-lg leading-relaxed text-muted">{profile.intro}</p>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <li className="inline-flex items-center gap-2">
+              <FiBriefcase aria-hidden="true" className="text-subtle" /> {profile.currentRole}
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <FiMapPin aria-hidden="true" className="text-subtle" /> {profile.location}
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <FiGlobe aria-hidden="true" className="text-subtle" /> {profile.availability}
+            </li>
+          </ul>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#work" className="btn-primary">
-              View projects
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={primaryResume.href} download={primaryResume.filename} className="btn-primary">
+              <FiDownload aria-hidden="true" />
+              Download {primaryResume.title}
+            </a>
+            <a href="#work" className="btn-secondary">
+              View selected work
               <FiArrowRight aria-hidden="true" />
             </a>
-            <a href={resumes.ai.href} download className="btn-secondary">
-              <FiDownload aria-hidden="true" />
-              Download résumé
-            </a>
-            <a href="#contact" className="btn-secondary">
-              Contact me
-            </a>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ink">
-              <FaLinkedin aria-hidden="true" className="h-4 w-4" /> LinkedIn
-            </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ink">
-              <FaGithub aria-hidden="true" className="h-4 w-4" /> GitHub
-            </a>
-            <a href={resumes.lead.href} download className="inline-flex items-center gap-2 hover:text-ink">
-              <FiDownload aria-hidden="true" className="h-4 w-4" /> {resumes.lead.label}
-            </a>
-          </div>
+          <ul className="mt-5 flex flex-wrap items-center gap-x-5 text-sm">
+            <li>
+              <ExternalLink href={profile.linkedin} className="inline-flex min-h-[44px] items-center gap-2 hover:text-ink">
+                <FaLinkedin aria-hidden="true" className="h-4 w-4" /> LinkedIn
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={profile.github} className="inline-flex min-h-[44px] items-center gap-2 hover:text-ink">
+                <FaGithub aria-hidden="true" className="h-4 w-4" /> GitHub
+              </ExternalLink>
+            </li>
+            <li>
+              <a href={`mailto:${profile.email}`} className="inline-flex min-h-[44px] items-center gap-2 hover:text-ink">
+                <FiMail aria-hidden="true" className="h-4 w-4" /> {profile.email}
+              </a>
+            </li>
+            <li>
+              <CopyEmail />
+            </li>
+          </ul>
         </div>
 
-        <img
-          src={portrait}
-          alt={`Portrait of ${profile.name}`}
-          width="280"
-          height="280"
-          className="hidden h-[280px] w-[280px] rounded-2xl object-cover lg:block"
-        />
+        <div className="hidden lg:block">
+          <Portrait
+            media="(min-width: 1024px)"
+            sizes="320px"
+            priority
+            className="aspect-square w-full rounded-2xl object-cover shadow-lift ring-1 ring-line"
+          />
+        </div>
       </div>
+    </section>
 
-      <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
-        {proof.map((item) => (
-          <div key={item.label} className="bg-paper p-5 sm:p-6">
-            <dt className="sr-only">{item.label}</dt>
-            <dd>
-              <span className="block text-2xl font-semibold tabular-nums tracking-tight text-ink sm:text-3xl">
-                <CountUp value={item.value} />
-              </span>
-              <span className="mt-1 block text-sm leading-snug text-muted">{item.label}</span>
-            </dd>
+    <section aria-label="Career highlights" className="border-y border-line bg-surface">
+      <dl className="container-page grid grid-cols-2 lg:grid-cols-4">
+        {highlights.map((item, i) => (
+          <div
+            key={item.label}
+            className={`flex flex-col-reverse py-6 lg:py-7 ${i % 2 === 1 ? "pl-5 sm:pl-8" : ""} ${
+              i > 0 ? "lg:border-l lg:border-line lg:pl-8" : ""
+            } ${i < 2 ? "border-b border-line lg:border-b-0" : ""}`}
+          >
+            <dt className="mt-1 text-sm leading-snug">
+              {item.href ? (
+                <ExternalLink href={item.href} className="link">
+                  {item.label}
+                </ExternalLink>
+              ) : (
+                item.label
+              )}
+            </dt>
+            <dd className="text-3xl font-semibold tracking-tight text-ink">{item.value}</dd>
           </div>
         ))}
       </dl>
-    </div>
-  </section>
+    </section>
+  </>
 );
 
 export default Hero;

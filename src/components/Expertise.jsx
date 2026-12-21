@@ -1,50 +1,36 @@
 import React from "react";
-import { Section, ExternalLink } from "./ui";
-import { expertise, certifications, education } from "../data/expertise";
+import { Section } from "./ui";
+import { expertise, languages } from "../data/expertise";
 
 const Expertise = () => (
   <Section
     id="expertise"
-    eyebrow="Expertise"
-    title="Technical depth across the stack"
-    intro="Tools I've used to ship production systems, grouped by where they fit."
-    className="border-t border-line bg-white"
+    title="Core expertise"
+    intro="Hands-on across the stack, with the most depth in AI engineering and technical leadership."
   >
-    <dl className="divide-y divide-line border-y border-line">
+    <p className="reveal mb-6 text-sm">
+      <span className="font-medium text-ink">Primary languages: </span>
+      {languages.join(" · ")}
+    </p>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       {expertise.map((group) => (
-        <div key={group.area} className="reveal grid gap-3 py-6 md:grid-cols-[13rem_1fr] md:gap-10">
-          <dt className="font-semibold text-ink">{group.area}</dt>
-          <dd>
-            <ul className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li key={item} className="tag !text-sm !py-1">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+        <li key={group.area} className="reveal card flex flex-col p-5">
+          <h3 className="text-base font-semibold">{group.area}</h3>
+          <p className="mt-2 text-sm leading-relaxed">{group.summary}</p>
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${group.area} core skills`}>
+            {group.core.map((item) => (
+              <li key={item} className="chip">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-auto pt-4 text-xs leading-relaxed text-subtle">
+            <span className="font-medium text-body">Also: </span>
+            {group.also}
+          </p>
+        </li>
       ))}
-    </dl>
-
-    <div id="certifications" className="reveal mt-16 grid gap-10 md:grid-cols-[13rem_1fr]">
-      <h3 className="font-semibold">Certifications</h3>
-      <div>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {certifications.map((cert) => (
-            <li key={cert.title} className="card p-5">
-              <p className="font-medium text-ink">
-                {cert.url ? <ExternalLink href={cert.url}>{cert.title}</ExternalLink> : cert.title}
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                {cert.issuer} · {cert.year}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-sm text-muted">{education}</p>
-      </div>
-    </div>
+    </ul>
   </Section>
 );
 

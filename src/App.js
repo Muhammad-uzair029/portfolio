@@ -1,10 +1,12 @@
 import React from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Work from "./components/Work";
+import Expertise from "./components/Expertise";
+import CaseStudies from "./components/CaseStudies";
 import Experience from "./components/Experience";
 import Services from "./components/Services";
-import Expertise from "./components/Expertise";
+import MoreProjects from "./components/MoreProjects";
+import Credentials from "./components/Credentials";
 import Writing from "./components/Writing";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -20,10 +22,12 @@ const App = () => (
     <Navbar />
     <main id="main">
       <Hero />
-      <Work />
+      <Expertise />
+      <CaseStudies />
       <Experience />
       <Services />
-      <Expertise />
+      <MoreProjects />
+      <Credentials />
       <Writing />
       <Contact />
     </main>

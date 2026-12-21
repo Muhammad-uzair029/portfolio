@@ -1,38 +1,47 @@
 import React from "react";
 import { FiArrowRight } from "react-icons/fi";
-import { Section, stagger } from "./ui";
+import { Section } from "./ui";
 import { services } from "../data/services";
-import { projectEmail } from "../data/profile";
+import { emails } from "../data/profile";
 
 const Services = () => (
   <Section
     id="services"
-    eyebrow="Services"
-    title="What I can build for your team"
-    intro="For founders and engineering leaders who need AI features that hold up in production, not just in a demo."
+    title="How I help startups"
+    intro="Alongside my role, I'm open to relevant project collaborations with founders who need AI features that hold up in production."
   >
-    <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
-      {services.map((service, i) => (
-        <li key={service.title} className="reveal flex flex-col bg-white p-6 sm:p-7" style={stagger(i)}>
-          <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="mt-3 text-lg font-semibold">{service.title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted">{service.value}</p>
-          <p className="mt-auto pt-5 text-sm text-accent">{service.evidence}</p>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <li key={service.title} className="reveal card flex flex-col p-6">
+          <h3 className="text-base font-semibold">{service.title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed">{service.outcome}</p>
+          <p className="mt-auto pt-4 text-sm">
+            <span className="text-subtle">{service.examples.length > 1 ? "Examples: " : "Example: "}</span>
+            {service.examples.map((example, i) => (
+              <React.Fragment key={example.label}>
+                {i > 0 && ", "}
+                <a href={example.href} className="link">
+                  {example.label}
+                </a>
+              </React.Fragment>
+            ))}
+          </p>
         </li>
       ))}
-      <li className="reveal flex flex-col justify-between gap-6 bg-ink p-6 text-white sm:p-7" style={stagger(services.length)}>
-        <div>
-          <h3 className="text-lg font-semibold text-white">Have a project in mind?</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-stone-300">
-            Tell me what you're building and where it's stuck. I'll reply with how I'd approach it.
-          </p>
-        </div>
-        <a href={projectEmail} className="btn self-start bg-white text-ink hover:bg-accent-soft">
-          Discuss a project
-          <FiArrowRight aria-hidden="true" />
-        </a>
-      </li>
     </ul>
+
+    <div className="reveal mt-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-ink p-6 sm:flex-row sm:items-center sm:p-8">
+      <div>
+        <h3 className="text-lg font-semibold text-white">Have an AI project in mind?</h3>
+        <p className="mt-1 text-[15px] text-slate-300">
+          Share what you're building and where it's stuck. The email opens with a short template.
+        </p>
+      </div>
+      <a href={emails.project} className="btn shrink-0 bg-white text-ink hover:bg-accent-soft">
+        Discuss an AI project
+        <FiArrowRight aria-hidden="true" />
+      </a>
+    </div>
   </Section>
 );
 

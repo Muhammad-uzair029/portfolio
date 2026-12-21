@@ -7,31 +7,34 @@ import { profile } from "../data/profile";
 const Writing = () => (
   <Section
     id="writing"
-    eyebrow="Writing"
-    title="Writing on AI and engineering"
-    intro="Articles on AI architecture, AI-assisted engineering, security and production debugging."
+    title="Selected articles"
+    intro="Writing on production AI engineering, LLM architecture, security and infrastructure."
+    tone="surface"
   >
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="grid gap-4 md:grid-cols-2">
       {articles.map((article) => (
         <li key={article.url} className="reveal">
           <a
             href={article.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-baseline justify-between gap-6 py-5"
+            className="group card flex h-full flex-col p-6 transition hover:border-slate-300 hover:shadow-lift"
           >
-            <span className="text-[17px] font-medium text-ink group-hover:text-accent">{article.title}</span>
-            <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-subtle">
-              {article.date}
-              <FiArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </span>
+            <p className="text-xs font-medium text-accent">
+              {article.topic} <span className="text-subtle">· {article.date}</span>
+            </p>
+            <h3 className="mt-2 text-base font-semibold leading-snug group-hover:text-accent-strong">
+              {article.title}
+              <FiArrowUpRight aria-hidden="true" className="ml-1 inline h-4 w-4 align-[-2px] text-subtle" />
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed">{article.description}</p>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
       ))}
     </ul>
-    <p className="reveal mt-8">
-      <ExternalLink href={profile.medium}>All articles on Medium</ExternalLink>
+    <p className="reveal mt-6">
+      <ExternalLink href={profile.medium}>View all articles on Medium</ExternalLink>
     </p>
   </Section>
 );

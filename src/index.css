@@ -10,7 +10,7 @@
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-canvas text-body font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
   }
 
@@ -19,24 +19,21 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper rounded-sm;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas rounded-sm;
   }
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     @apply text-ink;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-content px-5 sm:px-8;
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-accent;
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10;
   }
 
   .btn {
@@ -48,82 +45,36 @@
   }
 
   .btn-secondary {
-    @apply btn border border-line bg-white text-ink hover:border-ink;
-  }
-
-  .btn-ghost {
-    @apply btn px-2 text-muted hover:text-ink;
+    @apply btn border border-line bg-surface text-ink hover:border-ink;
   }
 
   .link {
     @apply text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-accent;
   }
 
-  .tag {
-    @apply inline-flex items-center rounded border border-line bg-white px-2 py-0.5 text-xs text-muted;
-  }
-
   .card {
-    @apply rounded-lg border border-line bg-white;
+    @apply rounded-xl border border-line bg-surface shadow-card;
   }
-}
 
-/* Hero backdrop: a faint grid that fades out toward the edges, with two
-   soft glows drifting slowly behind it. Decorative only. */
-.hero-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.hero-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(to right, #e7e5e4 1px, transparent 1px),
-    linear-gradient(to bottom, #e7e5e4 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 20%, transparent 75%);
-  opacity: 0.7;
-}
-
-.hero-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  will-change: transform;
-}
-
-.hero-glow--teal {
-  width: 520px;
-  height: 520px;
-  top: -120px;
-  right: -60px;
-  background: rgba(45, 212, 191, 0.22);
-  animation: hero-drift 22s ease-in-out infinite alternate;
-}
-
-.hero-glow--stone {
-  width: 460px;
-  height: 460px;
-  bottom: -160px;
-  left: -120px;
-  background: rgba(15, 118, 110, 0.1);
-  animation: hero-drift 28s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes hero-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
+  .chip {
+    @apply inline-flex items-center rounded-md bg-canvas px-2 py-0.5 text-xs font-medium text-body ring-1 ring-inset ring-line;
   }
-  50% {
-    transform: translate3d(-60px, 40px, 0) scale(1.08);
+
+  /* Native <details> disclosure, styled once for case studies and experience. */
+  .disclosure > summary {
+    @apply inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-sm font-medium text-accent hover:text-accent-strong;
   }
-  100% {
-    transform: translate3d(30px, 80px, 0) scale(0.96);
+
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .disclosure > summary .chevron {
+    @apply transition-transform duration-200;
+  }
+
+  .disclosure[open] > summary .chevron {
+    transform: rotate(180deg);
   }
 }
 
@@ -131,8 +82,8 @@
    index.html has added .js, so no-JS visitors and crawlers see everything. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .js .reveal.is-visible {
@@ -151,7 +102,9 @@
     transition: none;
   }
 
-  .hero-glow {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
