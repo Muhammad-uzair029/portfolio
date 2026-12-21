@@ -34,8 +34,8 @@ test("sections follow the agreed order", () => {
 test("every featured case study has an expandable detail section", () => {
   render(<App />);
   const work = screen.getByRole("region", { name: "Featured case studies" });
-  expect(within(work).getAllByRole("article")).toHaveLength(6);
-  expect(within(work).getAllByText("Read case study")).toHaveLength(6);
+  expect(within(work).getAllByRole("article")).toHaveLength(7);
+  expect(within(work).getAllByText("Read case study")).toHaveLength(7);
 });
 
 test("every in-page link points at an existing element", () => {

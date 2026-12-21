@@ -17,12 +17,12 @@ const Bullets = ({ items }) => (
   </ul>
 );
 
-const CaseStudyCard = ({ study }) => {
+const CaseStudyCard = ({ study, className = "" }) => {
   const { details } = study;
   // The wrapper owns the scroll reveal; the article owns the hover lift, so
   // the two transforms don't override each other.
   return (
-    <div className="reveal h-full">
+    <div className={`reveal h-full ${className}`}>
       <article
         id={`case-${study.slug}`}
         aria-labelledby={`case-${study.slug}-title`}
@@ -110,8 +110,14 @@ const CaseStudies = () => {
       intro="AI products and platforms I've architected, built or led, from the business problem to what shipped."
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {caseStudies.map((study) => (
-          <CaseStudyCard key={study.slug} study={study} />
+        {caseStudies.map((study, i) => (
+          <CaseStudyCard
+            key={study.slug}
+            study={study}
+            className={`${study.wide ? "xl:col-span-2" : ""} ${
+              i === caseStudies.length - 1 && caseStudies.length % 2 === 1 ? "md:col-span-2 xl:col-span-1" : ""
+            }`}
+          />
         ))}
       </div>
     </Section>

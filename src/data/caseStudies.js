@@ -1,8 +1,10 @@
 // Featured case studies. Every statement traces to the résumé, the owner's
 // answers, or (SkillFacet) its public README. Nothing here is estimated.
+// `wide` cards span two columns on xl screens so seven cards fill a 3×3 grid.
 export const caseStudies = [
   {
     slug: "personai",
+    wide: true,
     name: "PersonAI",
     category: "Multi-agent AI planner · Client project",
     period: "Dec 2025 – Mar 2026",
@@ -81,6 +83,7 @@ export const caseStudies = [
   },
   {
     slug: "skillfacet",
+    wide: true,
     name: "SkillFacet",
     category: "AI engineering workflow tool · Built for my team",
     period: "2026",
@@ -115,6 +118,34 @@ export const caseStudies = [
         "Auto-updating desktop releases for macOS, Windows and Linux.",
       ],
       stack: ["Claude Code", "MCP", "Subagents", "Electron", "React", "TypeScript", "Playwright"],
+    },
+  },
+  {
+    slug: "thriveplanet",
+    name: "ThrivePlanet Commission Engine",
+    category: "Multi-country commission engine · Client project",
+    period: "SoftAims, 2026",
+    role: "Engineer · security & code audit owner",
+    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment.",
+    outcome: "Built a multi-country commission engine with placement rules, a per-country tax layer and an immutable ledger.",
+    tech: [],
+    details: {
+      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries.",
+      challenges: [
+        "Applying placement rules consistently when calculating commissions.",
+        "Handling tax differently for each country.",
+        "Keeping a commission record that can't be altered after the fact.",
+      ],
+      responsibilities: "Built the commission engine and owned its security and code audit.",
+      architecture: [
+        "Placement-rules layer that determines how commissions are assigned.",
+        "Per-country tax layer applied to commission calculations.",
+        "Immutable ledger for commission records.",
+      ],
+      outcomes: [
+        "Multi-country commission engine with placement rules, per-country tax and an immutable ledger.",
+        "Owned the engine's security and code audit.",
+      ],
     },
   },
   {
@@ -190,11 +221,6 @@ export const moreProjects = [
     name: "Story Capture Platform (Luxury Institute)",
     note: "Led kickoff, designed the architecture and built the backend and AI story analysis.",
     tech: "Architecture · Backend · AI analysis",
-  },
-  {
-    name: "ThrivePlanet commission engine",
-    note: "Multi-country commission engine with placement rules, per-country tax and an immutable ledger; owned its security and code audit.",
-    tech: "Backend · Security audit",
   },
   {
     name: "Meridian Profits",

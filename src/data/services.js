@@ -43,7 +43,7 @@ export const services = [
     outcome: "Architecture ownership, compliance and code audits, and a delivery process your team can keep running.",
     examples: [
       { label: "Healthcare AI", href: "#case-healthcare-ai" },
-      { label: "ThrivePlanet", href: "#more-work" },
+      { label: "ThrivePlanet", href: "#case-thriveplanet" },
     ],
   },
 ];
