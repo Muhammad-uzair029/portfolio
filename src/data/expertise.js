@@ -1,6 +1,6 @@
 // Five competency groups. `summary` is written for non-technical readers;
 // `core` and `also` hold the depth for CTOs. Items are on the résumé or
-// confirmed by the owner (Amazon Bedrock, 2026-12-22).
+// confirmed by the owner (Amazon Bedrock and the Engagemo AI stack, 2026-12-22).
 export const languages = ["TypeScript / JavaScript", "Python", "Java"];
 
 export const expertise = [
@@ -8,7 +8,7 @@ export const expertise = [
     area: "AI Engineering",
     summary: "Designing LLM features grounded in real data, then tracing and evaluating them in production.",
     core: ["LLM applications", "AI agents & multi-agent systems", "RAG", "LangChain", "LangGraph", "LangSmith", "LLM evaluation"],
-    also: "CrewAI, Amazon Bedrock, pgvector and embeddings, vector databases, prompt engineering, tool calling, AI image analysis, OpenAI GPT-4, Claude API",
+    also: "CrewAI, Amazon Bedrock, OpenAI, Google Gemini, Claude API, pgvector and embeddings, vector databases, speech AI (ElevenLabs, Azure Speech), OCR (Google Cloud Vision), AI image analysis, prompt engineering, tool calling",
   },
   {
     area: "Backend Engineering",

@@ -18,7 +18,7 @@ export const services = [
     title: "AI-powered SaaS & MVPs",
     outcome: "A working product users can sign up and pay for, scoped to prove the business case first.",
     examples: [
-      { label: "PersonAI", href: "#case-personai" },
+      { label: "Engagemo AI", href: "#case-engagemo" },
       { label: "PDFEditor", href: "#case-pdfeditor" },
     ],
   },

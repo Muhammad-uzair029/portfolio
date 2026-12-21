@@ -23,7 +23,7 @@ export const experience = [
         more: [
           "Led kickoff, designed the architecture and built the backend and AI story analysis for Luxury Institute's Story Capture Platform.",
           "Built a multi-country commission engine with an immutable ledger and owned its security and code audit (ThrivePlanet).",
-          "Migrated Engagemo AI's writing coach (about 5,000 users) from Contabo to AWS EC2 with zero downtime.",
+          "Technical Lead on Engagemo AI, a multi-model AI assessment platform (OpenAI, Gemini, Amazon Bedrock, speech AI), and migrated it (about 5,000 users) from Contabo to AWS EC2 with zero downtime.",
           "Set up GitHub Actions CI/CD with AWS OIDC for PDFVault on ECS Fargate.",
           "Led Meridian Profits, a profitability and AI analysis app, live on iOS.",
           "Audited a 980-recipe meal-plan bank and built natural-language recipe search for a live app.",

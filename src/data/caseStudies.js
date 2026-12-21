@@ -1,6 +1,7 @@
 // Featured case studies. Every statement traces to the résumé, the owner's
-// answers (including healthcare image analysis and PDFEditor's Bedrock RAG
-// search, added 2026-12-22), or SkillFacet's public README. Nothing is estimated.
+// answers (healthcare image analysis, PDFEditor's Bedrock RAG search and the
+// Engagemo AI stack, added 2026-12-22), or SkillFacet's public README.
+// Nothing is estimated.
 export const caseStudies = [
   {
     slug: "engagemo",
@@ -8,15 +9,43 @@ export const caseStudies = [
     category: "AI learning & assessment · Client project",
     period: "SoftAims, 2026",
     role: "Technical Lead",
-    problem: "A live AI writing coach with about 5,000 users had to move hosts without interrupting them.",
-    outcome: "Migrated from Contabo to AWS EC2 with a zero-downtime cutover.",
-    tech: ["AWS EC2"],
+    problem:
+      "Universities wanted writing, speaking and oral-defense work assessed with AI feedback, grading and analysis in one platform.",
+    outcome:
+      "A multi-model AI platform (OpenAI, Gemini, Amazon Bedrock and speech AI) for feedback, grading, oral defense and document search, moved to AWS with zero downtime for about 5,000 users.",
+    tech: ["LangChain", "OpenAI", "Google Gemini", "Amazon Bedrock", "ElevenLabs"],
     links: [{ label: "engagemo.ai", href: "https://engagemo.ai/" }],
     details: {
       context:
-        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows. Its AI writing coach had about 5,000 users.",
-      responsibilities: "Migrated the product from Contabo to AWS EC2.",
-      outcomes: ["About 5,000 users moved to AWS with zero downtime."],
+        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows, with about 5,000 users.",
+      challenges: [
+        "Different AI tasks need different depth, from quick feedback to full grading and performance reports.",
+        "Turning spoken answers and scanned or photographed student work into text the AI can assess.",
+        "Handling student audio without the speech provider keeping it.",
+      ],
+      responsibilities: "Technical Lead on the platform, its multi-model AI stack and the migration to AWS.",
+      architecture: [
+        "OpenAI through LangChain writes Grammar, Vocabulary, Content and Organization feedback, bulk feedback, AI grading, performance reports and model answers, with a separate effort setting per task (Fast, Deep, Report, Grade).",
+        "Google Gemini through LangChain writes oral-defense questions, analyses students' answers and transcribes speaking-activity recordings.",
+        "ElevenLabs Scribe for speaking-session speech-to-text, with a zero-retention mode so audio isn't stored; Azure Speech scores pronunciation.",
+        "Google Cloud Vision OCR reads text from uploaded images and PDFs of student work.",
+        "Amazon Bedrock for document analysis and search, and AI analysis of the institute library.",
+        "Hosting moved from Contabo to AWS EC2.",
+      ],
+      outcomes: [
+        "One platform covering AI writing feedback and grading, oral defense, speaking assessment and document search.",
+        "About 5,000 users moved to AWS with zero downtime.",
+      ],
+      stack: [
+        "LangChain",
+        "OpenAI",
+        "Google Gemini",
+        "Amazon Bedrock",
+        "Google Cloud Vision",
+        "ElevenLabs Scribe",
+        "Azure Speech",
+        "AWS EC2",
+      ],
     },
   },
   {
