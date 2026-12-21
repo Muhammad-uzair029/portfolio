@@ -1,6 +1,6 @@
 // Featured case studies. Every statement traces to the résumé, the owner's
 // answers (healthcare image analysis, PDFEditor's Bedrock RAG search and the
-// Engagemo AI stack, added 2026-12-22), or SkillFacet's public README.
+// Engagemo AI stack and ThrivePlanet's AI financial oversight, added 2026-12-22), or SkillFacet's public README.
 // Nothing is estimated.
 export const caseStudies = [
   {
@@ -142,29 +142,34 @@ export const caseStudies = [
   {
     slug: "thriveplanet",
     name: "ThrivePlanet Commission Engine",
-    category: "Multi-country commission engine · Client project",
+    category: "AI financial oversight · Client project",
     period: "SoftAims, 2026",
     role: "Engineer · security & code audit owner",
-    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment.",
-    outcome: "Built a multi-country commission engine with placement rules, a per-country tax layer and an immutable ledger.",
-    tech: [],
+    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment, with financial oversight across multiple domains.",
+    outcome: "Built a multi-country commission engine with placement rules, per-country tax, an immutable ledger and AI analysis for financial oversight across multiple domains.",
+    tech: ["Python", "NestJS", "Next.js", "AI analysis"],
     details: {
-      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries.",
+      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries and supporting financial oversight across multiple domains.",
       challenges: [
         "Applying placement rules consistently when calculating commissions.",
         "Handling tax differently for each country.",
         "Keeping a commission record that can't be altered after the fact.",
+        "Giving oversight of the money flowing through several domains, not only individual payouts.",
       ],
       responsibilities: "Built the commission engine and owned its security and code audit.",
       architecture: [
         "Placement-rules layer that determines how commissions are assigned.",
         "Per-country tax layer applied to commission calculations.",
         "Immutable ledger for commission records.",
+        "AI analysis for financial oversight across multiple domains.",
+        "Python, NestJS backend and Next.js front end.",
       ],
       outcomes: [
         "Multi-country commission engine with placement rules, per-country tax and an immutable ledger.",
+        "AI-assisted financial oversight across multiple domains.",
         "Owned the engine's security and code audit.",
       ],
+      stack: ["Python", "NestJS", "Next.js", "AI analysis"],
     },
   },
   {
