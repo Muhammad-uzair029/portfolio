@@ -17,7 +17,7 @@ export const experience = [
       "Migrated an AI writing coach (about 5,000 users) from Contabo to AWS EC2 with a zero-downtime cutover.",
       "Set up GitHub Actions CI/CD with AWS OIDC for PDFVault on ECS Fargate.",
       "Led Meridian Profits, a profitability and AI analysis app, live on iOS.",
-      "Made Claude Code the team standard (CLAUDE.md, skills, subagents, MCP).",
+      "Made Claude Code the team standard (CLAUDE.md, skills, subagents, MCP) and built SkillFacet, a desktop app that runs the team's spec-to-verified-code workflow.",
     ],
     delivered:
       "Also delivered PersonAI, SioxMed, Mediterranean, Aliant Marketing, La La Laugh and TaxDrop.",

@@ -15,10 +15,14 @@ const ProjectCard = ({ project }) => (
       <p className="text-sm text-subtle">{project.kind}</p>
       <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="text-xl font-semibold sm:text-2xl">{project.name}</h3>
-        {project.link && (
-          <ExternalLink href={project.link} className="link text-sm">
-            Visit site
-          </ExternalLink>
+        {(project.link || project.links) && (
+          <span className="flex gap-4">
+            {(project.links ?? [{ label: "Visit site", href: project.link }]).map((l) => (
+              <ExternalLink key={l.href} href={l.href} className="link text-sm">
+                {l.label}
+              </ExternalLink>
+            ))}
+          </span>
         )}
       </div>
       <p className="mt-1 text-sm font-medium text-accent">{project.role}</p>
@@ -67,7 +71,7 @@ const Work = () => {
           <ProjectCard key={project.name} project={project} />
         ))}
       </div>
-      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         {rest.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}

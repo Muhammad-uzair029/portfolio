@@ -1,5 +1,5 @@
-// Case studies built only from résumé statements. Where the résumé gives no
-// public link or metric, none is shown.
+// Case studies built only from résumé statements (SkillFacet: from its public
+// repo README). Where no public link or metric exists, none is shown.
 export const projects = [
   {
     name: "PersonAI",
@@ -15,6 +15,27 @@ export const projects = [
       "Higher output quality through semantic deduplication, LLM-judge topic filtering and capacity-aware task counts",
     ],
     stack: ["CrewAI", "LangChain", "LangSmith", "GPT-4", "FastAPI", "NestJS", "PostgreSQL", "BullMQ"],
+    featured: true,
+  },
+  {
+    name: "SkillFacet",
+    kind: "AI engineering workflow tool, built for my team",
+    role: "Creator",
+    problem:
+      "The team needed one repeatable way to take a feature brief to shipped, verified code with Claude Code, across several client projects.",
+    solution:
+      "A desktop app that installs a library of 27 Claude Code skills into a project, collects the feature brief and runs the feature-loop: brainstorm, spec, build, verify with self-healing retries, and record what it learned, with each stage tracked live.",
+    architecture:
+      "Electron, React and node-pty with a built-in Claude Code terminal; sub-agents per stage with a deterministic compile gate; Figma handoff through MCP; a skills site with one-command install and update scripts.",
+    impact: [
+      "27 reusable skills, installable into any project with one command",
+      "Auto-updating desktop releases for macOS, Windows and Linux",
+    ],
+    stack: ["Claude Code", "MCP", "Subagents", "Electron", "React", "TypeScript", "Playwright"],
+    links: [
+      { label: "GitHub", href: "https://github.com/Muhammad-uzair029/codeGem" },
+      { label: "Skills site", href: "https://code-gem-eosin.vercel.app" },
+    ],
     featured: true,
   },
   {
@@ -64,6 +85,7 @@ export const projects = [
     ],
     stack: ["Node.js", "React", "TypeScript", "Puppeteer", "PostgreSQL", "AWS"],
     link: "https://oryn.io/",
+    featured: true,
   },
   {
     name: "Illuscriber",
