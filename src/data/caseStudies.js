@@ -2,31 +2,20 @@
 // answers, or (SkillFacet) its public README. Nothing here is estimated.
 export const caseStudies = [
   {
-    slug: "thriveplanet",
-    name: "ThrivePlanet Commission Engine",
-    category: "Multi-country commission engine · Client project",
+    slug: "engagemo",
+    name: "Engagemo AI",
+    category: "AI learning & assessment · Client project",
     period: "SoftAims, 2026",
-    role: "Engineer · security & code audit owner",
-    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment.",
-    outcome: "Built a multi-country commission engine with placement rules, a per-country tax layer and an immutable ledger.",
-    tech: [],
+    role: "Technical Lead",
+    problem: "A live AI writing coach with about 5,000 users had to move hosts without interrupting them.",
+    outcome: "Migrated from Contabo to AWS EC2 with a zero-downtime cutover.",
+    tech: ["AWS EC2"],
+    links: [{ label: "engagemo.ai", href: "https://engagemo.ai/" }],
     details: {
-      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries.",
-      challenges: [
-        "Applying placement rules consistently when calculating commissions.",
-        "Handling tax differently for each country.",
-        "Keeping a commission record that can't be altered after the fact.",
-      ],
-      responsibilities: "Built the commission engine and owned its security and code audit.",
-      architecture: [
-        "Placement-rules layer that determines how commissions are assigned.",
-        "Per-country tax layer applied to commission calculations.",
-        "Immutable ledger for commission records.",
-      ],
-      outcomes: [
-        "Multi-country commission engine with placement rules, per-country tax and an immutable ledger.",
-        "Owned the engine's security and code audit.",
-      ],
+      context:
+        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows. Its AI writing coach had about 5,000 users.",
+      responsibilities: "Migrated the product from Contabo to AWS EC2.",
+      outcomes: ["About 5,000 users moved to AWS with zero downtime."],
     },
   },
   {
@@ -108,20 +97,31 @@ export const caseStudies = [
     },
   },
   {
-    slug: "engagemo",
-    name: "Engagemo AI",
-    category: "AI learning & assessment · Client project",
+    slug: "thriveplanet",
+    name: "ThrivePlanet Commission Engine",
+    category: "Multi-country commission engine · Client project",
     period: "SoftAims, 2026",
-    role: "Technical Lead",
-    problem: "A live AI writing coach with about 5,000 users had to move hosts without interrupting them.",
-    outcome: "Migrated from Contabo to AWS EC2 with a zero-downtime cutover.",
-    tech: ["AWS EC2"],
-    links: [{ label: "engagemo.ai", href: "https://engagemo.ai/" }],
+    role: "Engineer · security & code audit owner",
+    problem: "Commissions had to be calculated across several countries, each with its own placement rules and tax treatment.",
+    outcome: "Built a multi-country commission engine with placement rules, a per-country tax layer and an immutable ledger.",
+    tech: [],
     details: {
-      context:
-        "Engagemo AI provides AI-powered teaching, learning and assessment for higher education through writing, speaking and oral defense workflows. Its AI writing coach had about 5,000 users.",
-      responsibilities: "Migrated the product from Contabo to AWS EC2.",
-      outcomes: ["About 5,000 users moved to AWS with zero downtime."],
+      context: "ThrivePlanet's commission engine, calculating commissions across multiple countries.",
+      challenges: [
+        "Applying placement rules consistently when calculating commissions.",
+        "Handling tax differently for each country.",
+        "Keeping a commission record that can't be altered after the fact.",
+      ],
+      responsibilities: "Built the commission engine and owned its security and code audit.",
+      architecture: [
+        "Placement-rules layer that determines how commissions are assigned.",
+        "Per-country tax layer applied to commission calculations.",
+        "Immutable ledger for commission records.",
+      ],
+      outcomes: [
+        "Multi-country commission engine with placement rules, per-country tax and an immutable ledger.",
+        "Owned the engine's security and code audit.",
+      ],
     },
   },
   {
