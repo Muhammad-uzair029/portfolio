@@ -5,7 +5,11 @@ import { profile, proof, resumes } from "../data/profile";
 import portrait from "../assets/portrait.jpg";
 
 const Hero = () => (
-  <section id="top" aria-labelledby="hero-title" className="pt-28 pb-16 sm:pt-36 sm:pb-24">
+  <section id="top" aria-labelledby="hero-title" className="relative isolate pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <div aria-hidden="true" className="hero-backdrop">
+      <div className="hero-glow hero-glow--teal" />
+      <div className="hero-glow hero-glow--stone" />
+    </div>
     <div className="container-page">
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div className="max-w-3xl">
