@@ -3,6 +3,10 @@ import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import useReveal from "../hooks/useReveal";
 import { resumes } from "../data/profile";
 
+// Delay for grid items so a row fades in left to right rather than all at
+// once. Wraps every 4 items so late rows don't wait.
+export const stagger = (index) => ({ transitionDelay: `${(index % 4) * 70}ms` });
+
 export const Section = ({ id, eyebrow, title, intro, children, className = "" }) => {
   const ref = useReveal();
   return (

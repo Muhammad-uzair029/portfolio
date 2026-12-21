@@ -3,6 +3,7 @@ import { FiArrowRight, FiDownload } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { profile, proof, resumes } from "../data/profile";
 import portrait from "../assets/portrait.jpg";
+import CountUp from "./CountUp";
 
 const Hero = () => (
   <section id="top" aria-labelledby="hero-title" className="relative isolate pt-28 pb-16 sm:pt-36 sm:pb-24">
@@ -74,7 +75,9 @@ const Hero = () => (
           <div key={item.label} className="bg-paper p-5 sm:p-6">
             <dt className="sr-only">{item.label}</dt>
             <dd>
-              <span className="block text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{item.value}</span>
+              <span className="block text-2xl font-semibold tabular-nums tracking-tight text-ink sm:text-3xl">
+                <CountUp value={item.value} />
+              </span>
               <span className="mt-1 block text-sm leading-snug text-muted">{item.label}</span>
             </dd>
           </div>

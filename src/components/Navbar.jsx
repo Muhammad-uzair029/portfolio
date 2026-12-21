@@ -14,12 +14,28 @@ const navLinks = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Highlight the section crossing the middle of the viewport.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => entry.isIntersecting && setActive(`#${entry.target.id}`));
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    const top = document.getElementById("top");
+    const sections = [top, ...navLinks.map((link) => document.getElementById(link.href.slice(1)))];
+    sections.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -45,7 +61,13 @@ const Navbar = () => {
         <ul className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="text-sm text-muted transition-colors hover:text-ink">
+              <a
+                href={link.href}
+                aria-current={active === link.href ? "location" : undefined}
+                className={`relative text-sm transition-colors hover:text-ink after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
+                  active === link.href ? "text-ink after:scale-x-100" : "text-muted after:scale-x-0"
+                }`}
+              >
                 {link.label}
               </a>
             </li>
@@ -74,7 +96,12 @@ const Navbar = () => {
         <ul className="container-page py-3">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={close} className="block py-3 text-base text-ink">
+              <a
+                href={link.href}
+                onClick={close}
+                aria-current={active === link.href ? "location" : undefined}
+                className={`block py-3 text-base ${active === link.href ? "font-medium text-accent" : "text-ink"}`}
+              >
                 {link.label}
               </a>
             </li>
